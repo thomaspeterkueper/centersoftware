@@ -12,6 +12,8 @@ Ticketgeber, Abteilungen und Pool-/Queue-Routing werden verbindlich fuer den Tic
 
 Die gemeinsame Taetigkeits- und Zeitachse fuer Ticketarbeit wird in [`docs/activity-ledger-model.md`](./activity-ledger-model.md) beschrieben. Ticket Actions und persoenliche Taetigkeitschronik basieren dabei auf derselben kanonischen Activity und werden nicht als voneinander unabhaengige Zeitdatensaetze doppelt gepflegt.
 
+Die geplante Website- und Partnervermittlung wird in [CES-SALES-0001](./sales-partner-integration.md) beschrieben. Die dortige Schnittstelle ist noch nicht produktiv; Center- und Berechtigungsgrenzen bleiben verbindlich.
+
 ## 1. Leitentscheidung
 
 Die Anwendung ist PostgreSQL-zentriert. Neon ist der initiale Betreiber der Datenbank, aber kein Bestandteil der Facharchitektur.

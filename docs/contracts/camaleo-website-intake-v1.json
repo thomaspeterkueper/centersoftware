@@ -1,0 +1,9 @@
+{
+  "version": 1,
+  "source": "camaleo-website",
+  "offers": {
+    "placetel": ["consultation", "referral-inquiry"],
+    "hornetsecurity": ["consultation", "preregistration-inquiry"],
+    "ki-automatisierung": ["consultation"]
+  }
+}
