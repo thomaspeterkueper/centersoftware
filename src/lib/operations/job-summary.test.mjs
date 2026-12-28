@@ -1,0 +1,13 @@
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { summarizeJobs } from './job-summary.ts';
+const from='2026-01-01T00:00:00Z',to='2026-01-02T00:00:00Z';
+const r={centerId:'demo',hostId:'fixture-a',jobId:'j1',attempt:1,startedAt:from,endedAt:'2026-01-01T00:10:00Z',status:'completed',accepted:false};
+test('no data does not imply zero runtime',()=>assert.equal(summarizeJobs('demo',from,to,[]).hostJobSeconds,null));
+test('deduplicate identical receipt',()=>assert.deepEqual(summarizeJobs('demo',from,to,[r,r]),summarizeJobs('demo',from,to,[r])));
+test('reject conflicting duplicate',()=>assert.throws(()=>summarizeJobs('demo',from,to,[r,{...r,accepted:true}]),/Conflicting/));
+test('reject mixed center even outside window',()=>assert.throws(()=>summarizeJobs('demo',from,to,[{...r,centerId:'other'}]),/Cross-center/));
+test('overlap per host union, different host independent',()=>assert.equal(summarizeJobs('demo',from,to,[r,{...r,jobId:'j2',startedAt:'2026-01-01T00:05:00Z',endedAt:'2026-01-01T00:15:00Z'},{...r,hostId:'fixture-b'}]).hostJobSeconds,1500));
+test('clip across window, count only completion in window',()=>{const v=summarizeJobs('demo',from,to,[{...r,startedAt:'2025-12-31T23:55:00Z',endedAt:'2026-01-01T00:05:00Z'},{...r,jobId:'j2',startedAt:'2026-01-01T23:55:00Z',endedAt:'2026-01-02T00:05:00Z'}]);assert.equal(v.hostJobSeconds,600);assert.equal(v.completed,1);});
+test('blocked is not compute time; acceptance distinct',()=>{const v=summarizeJobs('demo',from,to,[{...r,status:'blocked'}, {...r,jobId:'j2',accepted:true}]);assert.equal(v.blocked,1);assert.equal(v.completed,1);assert.equal(v.accepted,1);assert.equal(v.hostJobSeconds,600);});
+test('invalid timestamps and accepted failed receipt rejected',()=>{assert.throws(()=>summarizeJobs('demo',from,to,[{...r,endedAt:'invalid'}]));assert.throws(()=>summarizeJobs('demo',from,to,[{...r,status:'failed',accepted:true}]));});
