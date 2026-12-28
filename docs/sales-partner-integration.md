@@ -42,5 +42,8 @@ Alle fachlichen Entitäten explizit mit center_id und center-gebundenen Beziehun
 4. Rechte, Aufbewahrung, Löschung, Hosting/AVV, Datenflüsse und Rechtstexte vor Aktivierung prüfen und freigeben. Provision nicht als garantiert oder realisiert ausweisen, bevor ein tatsächlicher Nachweis vorliegt.
 5. Tests der Statuslogik im Offline-Prototyp sind keine Authentifizierungs-, Integrations- oder Datenbanktests.
 
+## Verbindung zum Ticket Core (28.12.2026)
+[CES-TICKET-0001](./website-ticket-integration.md) ([Auftrag #18](https://github.com/thomaspeterkueper/centersoftware/issues/18)) ergänzt die Vertriebsintegration. Beratungs- oder Partneranfragen bleiben Leads; erforderliche operative Arbeit wird über den kanonischen Ticket Core verknüpft. Website-Support nutzt später einen getrennten Intake zum Service-Desk-Pool; gemeinsame Kundenakte und Activity Ledger, keine doppelte Arbeitszeit oder automatische Vertrags-/Provisionsänderung. Keine Änderung des Kontextvertrags v1.
+
 ## Nächster Schritt
 Autorisierte manuelle Erfassung im CES (zunächst synthetische Daten) und relationale Modell-/Migrationsreview. Danach Website-Intake, partnerbezogene Freigaben, Wiedervorlage und Provisionsdashboard. 

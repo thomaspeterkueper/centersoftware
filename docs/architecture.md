@@ -14,6 +14,8 @@ Die gemeinsame Taetigkeits- und Zeitachse fuer Ticketarbeit wird in [`docs/activ
 
 Die geplante Website- und Partnervermittlung wird in [CES-SALES-0001](./sales-partner-integration.md) beschrieben. Die dortige Schnittstelle ist noch nicht produktiv; Center- und Berechtigungsgrenzen bleiben verbindlich.
 
+Die Verbindung der Website und des Vertriebs mit dem kanonischen Ticket Core wird in [CES-TICKET-0001](./website-ticket-integration.md) als geplantes Zielbild konkretisiert; es gelten die vorhandenen Regeln für Reporter, Queue, Activity und Autorisierung.
+
 ## 1. Leitentscheidung
 
 Die Anwendung ist PostgreSQL-zentriert. Neon ist der initiale Betreiber der Datenbank, aber kein Bestandteil der Facharchitektur.
